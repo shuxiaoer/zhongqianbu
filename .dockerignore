@@ -1,0 +1,36 @@
+# 打新日历 · docker build 上下文裁剪：只保留前端构建与数据抓取所需文件。
+# 其余（git、iOS/鸿蒙工程、日志、launchd plist、文档、测试夹具）不进镜像。
+
+.git
+.gitignore
+.gitattributes
+.parity-harmony
+
+# 依赖与构建产物（镜像内重新安装 / 重新构建）
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/*.local
+
+# 日志与系统文件
+**/*.log
+.DS_Store
+
+# 非 Web/Python 数据管道的其他工程，以及含绝对用户路径的 launchd 配置
+ipo-pulse
+apple
+*.plist
+
+# 文档与测试夹具（不进运行时镜像）
+docs
+fixtures
+PRD.md
+SOCIAL-LAYER-COMPLIANCE.md
+STORE-SUBMISSION.md
+README.md
+
+# 打包自引用文件（docker-entrypoint.sh 会被 COPY 进镜像，不能忽略）
+Dockerfile
+docker-compose.yml
+.dockerignore

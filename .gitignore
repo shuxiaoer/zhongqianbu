@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.DS_Store
+web/node_modules/
+web/dist/
+web/*.local
+*.log

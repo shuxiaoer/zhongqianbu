@@ -1,0 +1,13 @@
+# 打新日历 · 自托管
+# 仓库根目录执行：docker compose up --build
+# 然后浏览器打开 http://localhost:8000
+services:
+  daxin-calendar:
+    build: .
+    container_name: daxin-calendar
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      REFRESH_HOURS: "6"
+    restart: unless-stopped
